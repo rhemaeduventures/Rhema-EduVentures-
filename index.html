@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7efe3">
+  <title>Rhema EduVentures</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fbf8f2;
+      color: #443c35;
+    }
+    header {
+      text-align: center;
+      padding: 30px 18px 24px;
+      background: #eee3d2;
+    }
+    header h1 {
+      margin: 8px 0;
+      font-family: Georgia, serif;
+      font-size: 29px;
+    }
+    header p { margin: 6px 0; color: #76634f; }
+    .welcome { padding: 22px 18px 8px; }
+    .welcome h2 { margin-bottom: 5px; }
+    .welcome p { color: #746c64; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+      padding: 15px;
+    }
+    .tile {
+      text-decoration: none;
+      color: #443c35;
+      border-radius: 17px;
+      padding: 22px 10px;
+      text-align: center;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 9px;
+      font-weight: bold;
+    }
+    .tile span { font-size: 30px; }
+    .peach { background: #f8e5d8; }
+    .green { background: #e4eddf; }
+    .blue { background: #e4e9f5; }
+    .pink { background: #f5e4eb; }
+    .gold { background: #f5edcf; }
+    .lavender { background: #ece6f5; }
+    .section { padding: 12px 18px; }
+    .section a {
+      display: block;
+      background: #fff;
+      padding: 16px;
+      margin: 10px 0;
+      border-radius: 12px;
+      color: #65513e;
+      text-decoration: none;
+      border: 1px solid #eee5d9;
+    }
+    .install {
+      display: block;
+      margin: 15px auto;
+      padding: 13px 24px;
+      border: 0;
+      border-radius: 25px;
+      background: #647b58;
+      color: white;
+      font-size: 15px;
+    }
+    #status {
+      text-align: center;
+      font-size: 13px;
+      color: #647b58;
+      padding: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px 12px;
+      color: #827567;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="font-size:38px">🌿📚</div>
+    <h1>Rhema EduVentures</h1>
+    <p>Learning • Growing • Flourishing</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Welcome!</h2>
+      <p>Discover meaningful learning resources, creative activities and opportunities to grow.</p>
+    </section>
+
+    <div class="grid">
+      <a class="tile peach" href="https://sites.google.com/view/rhema-eduventures/home">
+        <span>🧸</span>Preschool
+      </a>
+      <a class="tile green" href="https://sites.google.com/view/rhema-eduventures/home">
+        <span>📖</span>Primary School
+      </a>
+      <a class="tile blue" href="https://sites.google.com/view/rhema-eduventures/home">
+        <span>🎓</span>Middle School
+      </a>
+      <a class="tile pink" href="https://sites.google.com/view/rhema-eduventures/home">
+        <span>❤️</span>Bible Learning
+      </a>
+      <a class="tile gold" href="https://sites.google.com/view/rhema-eduventures/home">
+        <span>🎨</span>Activities
+      </a>
+      <a class="tile lavender" href="https://sites.google.com/view/rhema-eduventures/home">
+        <span>🎄</span>Seasonal Resources
+      </a>
+    </div>
+
+    <section class="section">
+      <h3>Explore Rhema</h3>
+      <a href="https://sites.google.com/view/rhema-eduventures/home">📚 Browse all learning resources →</a>
+      <a href="https://sites.google.com/view/rhema-eduventures/home">🛍️ Resource shop →</a>
+      <a href="https://sites.google.com/view/rhema-eduventures/home">🌱 About Rhema EduVentures →</a>
+    </section>
+
+    <button class="install" id="installBtn" hidden>
+      Install Rhema EduVentures
+    </button>
+    <p id="status">Your learning companion, wherever you go.</p>
+  </main>
+
+  <footer>
+    Rhema EduVentures<br>
+    Learning • Growing • Flourishing
+  </footer>
+
+  <script>
+    let installPrompt;
+    const installBtn = document.getElementById("installBtn");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installBtn.hidden = false;
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installBtn.hidden = true;
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => console.log("Offline setup:", error));
+      });
+    }
+  </script>
+</body>
+</html>
