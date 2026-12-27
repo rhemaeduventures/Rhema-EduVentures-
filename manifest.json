@@ -1,0 +1,20 @@
+
+{
+  "name": "Rhema EduVentures",
+  "short_name": "Rhema",
+  "description": "Learning, Growing and Flourishing",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf8f2",
+  "theme_color": "#eee3d2",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
